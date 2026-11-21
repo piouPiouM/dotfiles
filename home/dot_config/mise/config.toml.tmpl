@@ -122,7 +122,7 @@ rtk = { version = "latest", postinstall = "rtk init -g && rtk init -g --agent pi
 # {{- if eq .purpose "personal" }}
 # Pi Coding Agent
 "npm:@tobilu/qmd" = "latest"
-"npm:@earendil-works/pi-coding-agent" = { version = "latest", postinstall = "pi install npm:pi-memory; pi install npm:@dietrichgebert/ponytail; pi install npm:@narumitw/pi-usage; pi install npm:@narumitw/pi-starship; pi install npm:@narumitw/pi-herdr; pi install npm:pi-rtk-optimizer" }
+pi = { version = "latest", postinstall = "pi install npm:pi-memory; pi install npm:@dietrichgebert/ponytail; pi install npm:@narumitw/pi-usage; pi install npm:@narumitw/pi-starship; pi install npm:@narumitw/pi-herdr; pi install npm:pi-rtk-optimizer" }
 
 llmfit = "latest"
 # {{- end }}
@@ -131,10 +131,6 @@ llmfit = "latest"
 description = "Install Proton Pass on Fedora from the official release"
 file = "{{ dir .chezmoi.sourceDir }}/mise/tasks/install-proton-pass.sh"
 raw = true
-
-[tasks.install-pi]
-description = "Install pi-coding-agent globally via bun"
-run = "bun add -g --ignore-scripts @earendil-works/pi-coding-agent"
 
 [tasks.clean-caches]
 description = "Clear package, tool, container and old Claude Code caches in parallel"
