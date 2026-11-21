@@ -3,126 +3,139 @@
 redactions = ["*_TOKEN", "*_SECRET", "*_KEY", "*_PASSWORD"]
 
 [env]
-  XDG_CACHE_HOME  = '{{env "HOME"}}/.cache'
-  XDG_CONFIG_HOME = '{{env "HOME"}}/.config'
-  XDG_DATA_HOME   = '{{env "HOME"}}/.local/share'
-  XDG_STATE_HOME  = '{{env "HOME"}}/.local/state'
+XDG_CACHE_HOME = '{{env "HOME"}}/.cache'
+XDG_CONFIG_HOME = '{{env "HOME"}}/.config'
+XDG_DATA_HOME = '{{env "HOME"}}/.local/share'
+XDG_STATE_HOME = '{{env "HOME"}}/.local/state'
 
 [settings]
-  color_theme                         = "catppuccin"
-  minimum_release_age                 = "7d"
-  os                                  = "linux"
-  idiomatic_version_file_enable_tools = ["node", "python"]
-  not_found_auto_install              = false
+color_theme = "catppuccin"
+minimum_release_age = "7d"
+os = "linux"
+idiomatic_version_file_enable_tools = ["node", "python"]
+not_found_auto_install = false
 
 [settings.cargo]
-  binstall = true
+binstall = true
 
 [settings.github]
-  credential_command = 'pass-cli item view "{{.secrets.proton.prefix}}{{.secrets.proton.github_tokens.mise}}"'
+credential_command = 'pass-cli item view "{{.secrets.proton.prefix}}{{.secrets.proton.github_tokens.mise}}"'
 
 [settings.ruby]
-  compile = false
+compile = false
 
 [settings.rust]
-  cargo_home = "{{.directories.cargoHome}}"
+cargo_home = "{{.directories.cargoHome}}"
 
 [tool_alias]
-  kitty = "github:kovidgoyal/kitty"
-  tldr  = "pipx:tldr"
+kitty = "github:kovidgoyal/kitty"
+tldr = "pypi:tldr"
 
 [tools]
-  chezmoi = "latest"
-  node    = { version = "lts", postinstall = "corepack enable" }
-  bun     = "latest"
-  go      = "latest"
-  rust    = "latest"
-  python  = "latest"
-  uv      = "latest"
-  ruby    = "latest"
-  lua     = "latest"
+chezmoi = "latest"
+node = "lts"
+pnpm = "latest"
+bun = "latest"
+go = "latest"
+rust = "latest"
+python = "latest"
+uv = "latest"
+ruby = "latest"
+lua = "latest"
 
-  ast-grep   = "latest"
-  atuin      = "latest"
-  bat        = "latest"
-  difftastic = "latest"
-  # direnv     = 'latest'
-  fd         = "latest"
-  fzf        = "latest"
-  github-cli = "latest"
-  grex       = "latest"
-  jq         = "latest"
-  just       = "latest"
-  kitty      = "latest"
-  lazygit    = "latest"
-  lsd        = "latest"
-  ripgrep    = "latest"
-  sd         = "latest"
-  sheldon    = "latest"
-  starship   = "latest"
-  tldr       = "latest"
-  tokei      = "latest"
-  tombi      = "latest"
-  usage      = "latest"
-  yazi       = "latest"
-  zoxide     = "latest"
+ast-grep = { version = "latest", postinstall = "npx skills update -gy ast-grep/agent-skill --skill '*' --agent claude" }
+atuin = "latest"
+bat = "latest"
+difftastic = "latest"
+# direnv     = 'latest'
+fd = "latest"
+fzf = "latest"
+github-cli = "latest"
+grex = "latest"
+jless = "latest"
+jq = "latest"
+just = "latest"
+kitty = "latest"
+lazygit = "latest"
+lsd = "latest"
+ripgrep = "latest"
+sd = "latest"
+sheldon = "latest"
+starship = "latest"
+tldr = "latest"
+tokei = "latest"
+tombi = "latest"
+usage = "latest"
+yazi = "latest"
+"pypi:rich-cli" = "latest"
+zoxide = "latest"
 
-  # {{- if eq .purpose "personal" }}
-  podman = "latest"
-  # {{- end }}
+# {{- if eq .purpose "personal" }}
+podman = "latest"
+ansible = { version = "latest", python = "3.14" }
+"pypi:ansible-dev-tools" = { version = "latest", python = "3.14", expose = ["ansible-lint", "molecule", "ansible-navigator", "ansible-builder", "ansible-creator"] }
+trivy = "latest"
+dive = "latest"
+# {{- end }}
 
-  # Used by Neovim
-  neovim                              = "stable"
-  tree-sitter                         = "latest"
-  lua-language-server                 = "latest"
-  prettier                            = "latest"
-  shellcheck                          = "latest"
-  shfmt                               = "latest"
-  stylua                              = "latest"
-  "gem:neovim"                        = "latest"
-  "npm:@mdx-js/language-server"       = "latest"
-  "npm:@olrtg/emmet-language-server"  = "latest"
-  "npm:@rivolink/leaf"                = "latest"
-  "npm:@vscode/codicons"              = "latest"
-  "npm:bash-language-server"          = "latest"
-  "npm:css-variables-language-server" = "latest"
-  "npm:cssmodules-language-server"    = "latest"
-  "npm:htmlhint"                      = "latest"
-  "npm:name-color"                    = "latest"
-  "npm:name-that-color"               = "latest"
-  "npm:neovim"                        = "latest"
-  "npm:prettier"                      = "latest"
-  "npm:remark-language-server"        = "latest"
-  "npm:stylelint-lsp"                 = "latest"
-  "npm:typescript"                    = "latest"
-  "npm:typescript-language-server"    = "latest"
-  "npm:vim-language-server"           = "latest"
-  "npm:vscode-langservers-extracted"  = "latest"
-  "npm:yaml-language-server"          = "latest"
-  # {{- if eq .purpose "personal" }}
-  "npm:@astrojs/language-server"      = "latest"
-  # {{- end }}
-  # {{- if eq .purpose "hackuity" }}
-  "npm:oxfmt"                         = "latest"
-  # {{- end }}
+# Used by Neovim
+neovim = "stable"
+tree-sitter = "latest"
+lua-language-server = "latest"
+prettier = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+"gem:neovim" = "latest"
+"npm:@mdx-js/language-server" = "latest"
+"npm:@olrtg/emmet-language-server" = "latest"
+"npm:@rivolink/leaf" = "latest"
+"npm:@vscode/codicons" = "latest"
+"npm:bash-language-server" = "latest"
+"npm:css-variables-language-server" = "latest"
+"npm:cssmodules-language-server" = "latest"
+"npm:htmlhint" = "latest"
+"npm:name-color" = "latest"
+"npm:name-that-color" = "latest"
+"npm:neovim" = "latest"
+"npm:prettier" = "latest"
+"npm:remark-language-server" = "latest"
+"npm:stylelint-lsp" = "latest"
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+"npm:vim-language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:yaml-language-server" = "latest"
+# {{- if eq .purpose "personal" }}
+"npm:@astrojs/language-server" = "latest"
+# {{- end }}
+# {{- if eq .purpose "hackuity" }}
+"npm:oxfmt" = "latest"
+# {{- end }}
 
-  # AI
-  herdr              = { version = "latest", postinstall = "herdr integration install claude" }
-  hunk               = "latest"
-  rtk                = "latest"
-  "npm:context-mode" = "latest"
-  "go:github.com/tomasz-tomczyk/crit/cmd/crit" = { version = "latest", postinstall = "claude plugin marketplace add tomasz-tomczyk/crit && claude plugin install crit@crit" }
-  # {{- if eq .purpose "personal" }}
-  llmfit = "latest"
-  ansible = { version = "latest", pipx_args = "--include-deps", uvx = false }
-  "pipx:ansible-dev-tools" = "latest"
-  # {{- end }}
+# AI
+herdr = { version = "latest", postinstall = "herdr integration install claude; herdr integration install pi" }
+hunk = "latest"
+rtk = { version = "latest", postinstall = "rtk init -g && rtk init -g --agent pi" }
+"go:github.com/tomasz-tomczyk/crit/cmd/crit" = { version = "latest", postinstall = "claude plugin marketplace add tomasz-tomczyk/crit && claude plugin install crit@crit && crit install pi" }
+
+# {{- if eq .purpose "personal" }}
+# Pi Coding Agent
+"npm:@tobilu/qmd" = "latest"
+"npm:@earendil-works/pi-coding-agent" = { version = "latest", postinstall = "pi install npm:pi-memory; pi install npm:@dietrichgebert/ponytail; pi install npm:@narumitw/pi-usage; pi install npm:@narumitw/pi-starship; pi install npm:@narumitw/pi-herdr; pi install npm:pi-rtk-optimizer" }
+
+llmfit = "latest"
+# {{- end }}
 
 [tasks.install-proton-pass]
-  description = "Install Proton Pass on Fedora from the official release"
-  file        = "{{ dir .chezmoi.sourceDir }}/mise/tasks/install-proton-pass.sh"
-  raw         = true
+description = "Install Proton Pass on Fedora from the official release"
+file = "{{ dir .chezmoi.sourceDir }}/mise/tasks/install-proton-pass.sh"
+raw = true
+
+[tasks.install-pi]
+description = "Install pi-coding-agent globally via bun"
+run = "bun add -g --ignore-scripts @earendil-works/pi-coding-agent"
 
 [tasks.clean-caches]
-  description = "Clear uv/npm/pnpm/pip/bun/yarn caches in parallel"
-  file        = "{{ dir .chezmoi.sourceDir }}/mise/tasks/clean-caches.sh"
+description = "Clear package, tool, container and old Claude Code caches in parallel"
+file = "{{ dir .chezmoi.sourceDir }}/mise/tasks/clean-caches.sh"
