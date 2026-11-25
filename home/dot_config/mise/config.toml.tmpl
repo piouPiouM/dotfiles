@@ -100,3 +100,7 @@ redactions = ["*_TOKEN", "*_SECRET", "*_KEY", "*_PASSWORD"]
   # Claude
   claude                = "latest"
   "npm:@cometix/ccline" = "latest"
+
+[tasks.update-claude-plugins]
+  description = "Update all Claude Code plugin marketplaces and installed plugins"
+  file        = "{{ dir .chezmoi.sourceDir }}/mise/tasks/update-claude-plugins.sh"
