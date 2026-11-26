@@ -1,5 +1,7 @@
 {{- $email := promptStringOnce . "email" "Git email" -}}
 {{- $purpose := promptStringOnce . "purpose" "Machine purpose (personal/work)" -}}
+{{- /* .xdgDataDir below is not defined yet while this template renders */ -}}
+{{- $xdgDataDir := printf "%s/.local/share" .chezmoi.homeDir -}}
 
 # [diff]
 #   command = "difft"
@@ -23,9 +25,9 @@
   purpose      = "{{ $purpose }}"
   xdgCacheDir  = "{{ .chezmoi.homeDir }}/.cache"
   xdgConfigDir = "{{ .chezmoi.homeDir }}/.config"
-  xdgDataDir   = "{{ .chezmoi.homeDir }}/.local/share"
+  xdgDataDir   = "{{ $xdgDataDir }}"
   xdgStateDir  = "{{ .chezmoi.homeDir }}/.local/state"
 
 [data.directories]
-  cargoHome = "{{ .xdgDataDir }}/mise-cargo"
-  fonts     = "{{ .xdgDataDir }}/fonts"
+  cargoHome = "{{ $xdgDataDir }}/mise-cargo"
+  fonts     = "{{ $xdgDataDir }}/fonts"
