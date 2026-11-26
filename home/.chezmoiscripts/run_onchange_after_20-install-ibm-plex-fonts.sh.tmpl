@@ -22,5 +22,4 @@ cp "$TMP/OpenType/IBM-Plex-Sans"/*.otf "{{ .directories.fonts }}/"
 cp "$TMP/OpenType/IBM-Plex-Sans-Condensed"/*.otf "{{ .directories.fonts }}/"
 cp "$TMP/OpenType/IBM-Plex-Serif"/*.otf "{{ .directories.fonts }}/"
 cp "$TMP/OpenType/IBM-Plex-Sans-JP/hinted"/*.otf "{{ .directories.fonts }}/"
-
-fc-cache -fr "{{ .directories.fonts }}"
+# fontconfig cache: refreshed by run_after_25-fc-cache.sh

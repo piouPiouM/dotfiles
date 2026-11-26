@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Refresh the fontconfig cache once externals have written the fonts.
+# Incremental (no -f): fc-cache only rescans directories whose mtime changed, so it
+# also picks up the 168h external refreshes and is a ~15 ms no-op otherwise.
+set -euo pipefail
+
+command -v fc-cache >/dev/null || exit 0
+fc-cache "{{ .directories.fonts }}"
