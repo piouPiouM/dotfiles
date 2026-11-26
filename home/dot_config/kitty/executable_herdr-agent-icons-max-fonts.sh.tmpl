@@ -1,0 +1,6 @@
+#!/bin/sh
+# kitty geninclude: emit the Herdr Agent Icons symbol_map only when the font that
+# .chezmoiexternal installs is present. Must exit 0: kitty rejects a failing geninclude.
+if [ -f "{{ .directories.fonts }}/HerdrAgentIconsMax-Regular.ttf" ]; then
+  cat "$(dirname "$0")/herdr-agent-icons-max-fonts.conf"
+fi
