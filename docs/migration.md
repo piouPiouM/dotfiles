@@ -237,7 +237,7 @@ Chaque fichier suivi par git dans `~/.dotfiles` est cherché parmi les cibles de
   - [x] `~/.local/share/fzf/themes/rose-pine-dawn.sh` — external
   - [x] `~/.local/share/fzf/themes/rose-pine-moon.sh` — external
   - [x] `~/.local/share/fzf/themes/rose-pine.sh` — external
-  - [x] `~/.local/share/fzf/themes/github*` (22 fichiers) — script `run_always_after_30-fzf-themes.sh`
+  - [x] `~/.local/share/fzf/themes/github*` (22 fichiers) — script `run_after_30-fzf-themes.sh`
   - [ ] `~/.local/share/fzf/themes/catppuccin-*` (4 fichiers)
 - [ ] `git` — 2/5 fichiers migrés, 3 à décider · lié dans `$HOME`
   - [ ] `~/.local/share/git/linux-config`
