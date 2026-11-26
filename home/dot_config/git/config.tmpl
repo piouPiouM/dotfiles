@@ -169,6 +169,11 @@
 [gc]
   autoDetach = false
 
+# Config-based hooks (git >= 2.54) run in every repo, before the repo's own hook.
+[hook "strip-claude-coauthor"]
+  command = {{ .chezmoi.homeDir }}/.config/git/hooks/strip-claude-coauthor
+  event = commit-msg
+
 # Optional escape hatch for genuinely machine-local tweaks. This file is NOT
 # managed by chezmoi; create it by hand if you need it. Safe to leave absent.
 [include]
