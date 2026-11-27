@@ -526,6 +526,8 @@ binds {
     XF86AudioStop        allow-when-locked=true { spawn "noctalia" "msg" "media" "stop"; }
     XF86AudioPrev        allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
     XF86AudioNext        allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
+    Mod+Alt+Equal hotkey-overlay-title="Like song" { spawn "~/.config/niri/ytm-rate.sh" "like"; }
+    Mod+Alt+Minus hotkey-overlay-title="Dislike song" { spawn "~/.config/niri/ytm-rate.sh" "dislike"; }
 
     // Example brightness key mappings for brightnessctl.
     // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
