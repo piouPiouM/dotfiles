@@ -497,6 +497,7 @@ binds {
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
     Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+F1 { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     // kitty lives in ~/.local/bin, which is not on niri's PATH.
