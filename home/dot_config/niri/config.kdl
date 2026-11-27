@@ -799,9 +799,8 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
-include "noctalia.kdl"
+include optional=true "noctalia.kdl"
 
 // BEGIN NIRI RULES STUDIO
 include "./cfg/noctalia-rules-studio.kdl"
 // END NIRI RULES STUDIO
-
