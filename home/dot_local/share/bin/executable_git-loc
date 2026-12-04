@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# @name git-loc
+# @description Count the files and lines a branch, several branches or a range change, minus the excluded paths.
+
+set -euo pipefail
+
+# @internal
+show_help() {
+  cat << EOF
+Usage: ${0##*/} [-htsd] [-b base] [-x glob]... [branch|range]...
+  Count the files and lines each argument changes, one row each, with a total when there
+  are several. Also runs as \`git loc\`.
+
+Arguments:
+  branch  Compared with its merge base with the base branch (base...branch). Default: HEAD.
+  range   A..B or A...B, given to git diff as is.
+
+Options:
+  -b base  Base branch of the branch arguments. Default: origin/HEAD, else main.
+  -x glob  Leave out the paths matching glob, from the repository root. Repeat it to leave
+           out more. Git pathspec glob: '*' stops at '/', '**/' spans directories.
+  -t       Leave out tests: **/*.test.*, **/*.spec.*, **/__tests__/**.
+  -s       Leave out stories: **/*.stories.*.
+  -d       Leave out MDX docs: **/*.mdx.
+  -h       Print this message and exit.
+
+Binary files count as changed files, with no lines. The total adds the rows up: ranges
+that overlap, such as two stacked branches against the same base, count their common
+commits twice. Give ranges instead: base..first first..second.
+
+Examples:
+  ${0##*/} -tsd                                   # current branch, code only
+  ${0##*/} -tsd -x '**/__screenshots__/**' feature-a feature-b
+  ${0##*/} -b feature-a feature-b                 # a branch stacked on feature-a
+  ${0##*/} -ts origin/main..feature-a feature-a..feature-b
+EOF
+}
+
+declare base=''
+declare -a excludes=()
+
+while getopts hb:x:tsd opt; do
+  case $opt in
+    h)
+      show_help
+      exit 0
+      ;;
+    b)
+      base=$OPTARG
+      ;;
+    x)
+      excludes+=("$OPTARG")
+      ;;
+    t)
+      excludes+=('**/*.test.*' '**/*.spec.*' '**/__tests__/**')
+      ;;
+    s)
+      excludes+=('**/*.stories.*')
+      ;;
+    d)
+      excludes+=('**/*.mdx')
+      ;;
+    *)
+      show_help >&2
+      exit 1
+      ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+(($# == 0)) && set -- HEAD
+
+if [[ -z $base ]]; then
+  base=$(git symbolic-ref -q --short refs/remotes/origin/HEAD) || base=main
+fi
+
+# The whole tree, from the root whatever the current directory, minus each excluded glob.
+declare -a pathspec=(':(top)')
+for glob in "${excludes[@]}"; do
+  pathspec+=(":(top,glob,exclude)$glob")
+done
+
+# @internal
+# Prints "files added deleted" for the given diff range.
+count() {
+  git diff --numstat "$1" -- "${pathspec[@]}" |
+    awk -F'\t' '{ files++; if ($1 != "-") { added += $1; deleted += $2 } }
+      END { printf "%d %d %d\n", files, added, deleted }'
+}
+
+declare -a ranges=() stats=()
+declare -i width=5 total_files=0 total_added=0 total_deleted=0
+
+for arg; do
+  [[ $arg == *..* ]] && range=$arg || range="$base...$arg"
+  stat=$(count "$range")
+  read -r files added deleted <<< "$stat"
+  ranges+=("$range")
+  stats+=("$stat")
+  ((${#range} > width)) && width=${#range}
+  total_files+=files
+  total_added+=added
+  total_deleted+=deleted
+done
+
+# @internal
+row() {
+  printf "%-${width}s  %6s  %8s  %8s  %8s\n" "$@"
+}
+
+# @internal
+# Prints a row of numbers: range, files, added, deleted.
+stat_row() {
+  row "$1" "$2" "+$3" "-$4" "$(printf '%+d' $(($3 - $4)))"
+}
+
+row range files added deleted net
+for i in "${!ranges[@]}"; do
+  read -r files added deleted <<< "${stats[i]}"
+  stat_row "${ranges[i]}" "$files" "$added" "$deleted"
+done
+(($# > 1)) && stat_row total "$total_files" "$total_added" "$total_deleted"
+exit 0
