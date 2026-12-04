@@ -357,13 +357,19 @@ window-rule {
   open-on-workspace "Browse"
 }
 
-// Mod+Shift+T opens a floating kitty (app-id "kitty-float") on the current workspace.
 window-rule {
   match app-id="^kitty$"
   match app-id="(?i)^emacs$"
   open-on-workspace "Code"
 }
 
+window-rule {
+  match app-id="^org.chromium.Chromium$"
+  open-on-workspace "Code"
+  open-maximized true
+}
+
+// Mod+Shift+T opens a floating kitty (app-id "kitty-float") on the current workspace.
 window-rule {
   match app-id="^kitty-float$"
   open-floating true
