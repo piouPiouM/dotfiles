@@ -1,0 +1,14 @@
+{
+  "agent_cmd": "claude -p",
+  "auto_viewed_patterns": [
+    "*.test.ts",
+    "*.test.tsx",
+    "**/stories/*.fixtures.ts",
+    "**/stories/*.fixtures.tsx",
+    "**/mocks/"
+  ],
+  {{- if eq .purpose "hackuity" }}
+  "base_branch": "origin/minor-2.5xx",
+  {{- end }}
+  "notify_on_round_ready": true
+}
