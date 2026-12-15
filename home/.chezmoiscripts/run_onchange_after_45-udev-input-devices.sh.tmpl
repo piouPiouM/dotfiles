@@ -1,0 +1,26 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# Install the udev rules that give the logged-in user access to the hidraw nodes
+# of my keyboard and trackball, so browser configurators (WebHID) can reach them.
+# chezmoi reruns it whenever a rule below changes.
+# - NuPhy (vendor 19f5): Air75 V3.
+# - Ploopy (vendor 5043): A+ trackball, VIA definition in dot_config/via/aplus.json.
+#   Rule from https://ploopyco.github.io/aplus-trackball/appendices/via/
+# The whole script renders empty, and chezmoi skips it, on other systems.
+set -euo pipefail
+
+if ! command -v udevadm >/dev/null 2>&1; then
+  echo "udevadm not found — skipping udev rules"
+  exit 0
+fi
+
+rules=/etc/udev/rules.d
+
+echo "KERNEL==\"hidraw*\", SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"19f5\", MODE=\"0660\", GROUP=\"$(id -g)\", TAG+=\"uaccess\", TAG+=\"udev-acl\"" |
+  sudo tee "$rules/99-nuphy.rules" >/dev/null
+echo "KERNEL==\"hidraw*\", SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"5043\", MODE=\"0660\", GROUP=\"$(id -g)\", TAG+=\"uaccess\"" |
+  sudo tee "$rules/50-qmk-ploopy.rules" >/dev/null
+
+sudo udevadm control --reload
+sudo udevadm trigger --subsystem-match=hidraw
+{{ end -}}
